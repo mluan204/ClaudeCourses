@@ -143,6 +143,32 @@ Một hệ thống có thể dùng kết hợp: `CLAUDE.md` nêu quy ước nề
 - [ ] Chọn đúng giữa Skill, `CLAUDE.md`, subagent, Hook, MCP và Plugin.
 - [ ] Nêu cách kiểm tra quyền, validator, matching và lỗi runtime.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **Cấu trúc Skill tối thiểu & metadata:**
+   - Thư mục `.claude/skills/<ten-skill>/SKILL.md` (hoặc `~/.claude/skills/<ten-skill>/SKILL.md`).
+   - Frontmatter YAML ở đầu `SKILL.md` chứa `name`, `description`, và các trường tùy chọn như `allowed-tools`, `disable-model-invocation`, `user-invocable`, `context: fork`. Phần thân Markdown chứa hướng dẫn chi tiết từng bước.
+2. **Viết `description` chuẩn (việc làm + tín hiệu kích hoạt + phạm vi):**
+   - Ví dụ: *"Tạo và kiểm tra migration cơ sở dữ liệu PostgreSQL theo chuẩn dự án. Kích hoạt khi người dùng yêu cầu thêm bảng, sửa cột hoặc viết script migration SQL. Không dùng cho truy vấn đọc dữ liệu thông thường."*
+   - Tránh mô tả mơ hồ kiểu "Hỗ trợ database" vì model sẽ không biết khi nào nên nạp Skill.
+3. **Thiết kế Progressive Disclosure:**
+   - Giữ `SKILL.md` gọn (dưới ~500 dòng) chỉ chứa quy trình cốt lõi và tiêu chí quyết định.
+   - Đẩy tài liệu tham chiếu dài, schema mẫu, hoặc script thực thi sang các file phụ (`references/`, `scripts/`, `examples/`) trong cùng thư mục skill và chỉ dẫn đường dẫn để Claude đọc **chỉ khi thật sự cần**, tránh phình context window.
+4. **Chọn đúng công cụ:**
+   - `CLAUDE.md`: Quy tắc chung luôn áp dụng cho mọi phiên trong repo.
+   - `Skill`: Quy trình chuyên biệt có điều kiện kích hoạt rõ ràng, có thể tái sử dụng.
+   - `Subagent`: Cần cô lập context hoặc chạy song song/phân quyền hẹp.
+   - `Hook`: Cần tự động hóa cứng 100% theo sự kiện (không phụ thuộc model nhớ hay quên).
+   - `MCP`: Cần giao tiếp với hệ thống/API bên ngoài.
+   - `Plugin`: Đóng gói nhiều Skill/Hook/MCP/Subagent thành một gói để cài đặt và chia sẻ cho cả nhóm.
+5. **Kiểm tra quyền, validator, matching và lỗi runtime:**
+   - Kiểm tra `allowed-tools` không cấp thừa quyền ghi/xóa nguy hiểm; xác nhận YAML frontmatter hợp lệ (không sai thụt lề, đúng tên trường).
+   - Kiểm tra *matching* bằng cách thử các câu prompt thực tế xem Claude có tự kích hoạt đúng Skill không.
+   - Khi lỗi runtime, kiểm tra đường dẫn file tham chiếu, quyền thực thi script trong `scripts/` và log gọi tool.
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — Introduction to agent skills](https://academy.claude.com/courses/introduction-to-agent-skills)

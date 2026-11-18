@@ -118,6 +118,30 @@ Khắc phục bằng cách ưu tiên hóa yêu cầu, tách điều kiện bắt
 - [ ] Chẩn đoán được một tình huống có nhiều thuộc tính va chạm.
 - [ ] Chọn biện pháp dựa trên loại lỗi và nêu cách kiểm chứng hiệu quả.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **Bốn thuộc tính & ví dụ giới hạn:**
+   - **Next Token Prediction:** Mô hình dự đoán token tiếp theo có xác suất cao nhất dựa trên ngữ cảnh, không tự xác minh chân lý. *Ví dụ giới hạn:* Khi thiếu dữ liệu, mô hình vẫn có thể viết câu trôi chảy nhưng bịa trích dẫn (hallucination).
+   - **Knowledge:** Tri thức tích lũy từ dữ liệu huấn luyện (có knowledge cutoff, phụ thuộc độ phổ biến). *Ví dụ giới hạn:* Hỏi giá sản phẩm/chính sách mới ban hành sau mốc huấn luyện sẽ dễ trả về thông tin cũ.
+   - **Working Memory (Context Window):** Giới hạn token xử lý trong một lượt và độ tập trung không đồng đều. *Ví dụ giới hạn:* Đưa PDF 300 trang, mô hình dễ bỏ sót điều khoản ngoại lệ nằm ở đoạn giữa.
+   - **Steerability:** Mức độ tuân thủ chỉ dẫn của người dùng. *Ví dụ giới hạn:* Qua hội thoại dài, mô hình có thể bị *instruction drift* (quên ràng buộc định dạng JSON đã đặt ở đầu).
+2. **Phân biệt Generative AI vs. Classification/Prediction AI:**
+   - *Classification* gán nhãn/lớp cho đầu vào (ví dụ: email spam / không spam).
+   - *Prediction* ước tính giá trị hoặc xác suất sự kiện mục tiêu (ví dụ: dự báo doanh số tuần tới).
+   - *Generative AI* tạo nội dung mới (văn bản, mã nguồn, hình ảnh) dựa trên mẫu đã học và ngữ cảnh đầu vào; nó không mặc nhiên là bộ máy kiểm chứng sự thật.
+3. **Pre-training và Fine-tuning:**
+   - *Pre-training* giúp mô hình học cấu trúc ngôn ngữ, mối quan hệ khái niệm và tri thức nền từ lượng dữ liệu khổng lồ.
+   - *Fine-tuning* điều chỉnh hành vi để làm theo chỉ dẫn và giao tiếp kiểu trợ lý, đồng thời có thể tạo ra xu hướng như *sycophancy* (chiều người hỏi), *verbosity* (dài dòng) hoặc *over-caution*.
+4. **Chẩn đoán tình huống nhiều thuộc tính va chạm:**
+   - Ví dụ: Yêu cầu tóm tắt hợp đồng 200 trang theo luật thuế mới và xuất bảng 5 cột nhưng mô hình bịa điều luật và bỏ sót phụ lục cuối. Đây là va chạm giữa **Knowledge** (thiếu luật mới), **Working Memory** (tài liệu quá dài), **Next Token Prediction** (lấp chỗ trống bằng điều luật nghe hợp lý) và **Steerability** (thiếu tiêu chí trích dẫn bắt buộc).
+5. **Chọn biện pháp & cách kiểm chứng:**
+   - Thiếu *Knowledge* → cung cấp tài liệu gốc / bật retrieval / tìm kiếm web; kiểm chứng bằng cách đối chiếu từng trích dẫn với nguồn gốc.
+   - Quá tải *Working Memory* → chia nhỏ theo chương/mục, trích bằng chứng từng phần rồi mới tổng hợp; kiểm chứng bằng checklist đối soát từng mục.
+   - Lỗi *Steerability* → tách ràng buộc bắt buộc, dùng schema/ví dụ mẫu; kiểm chứng bằng validator hoặc test tự động.
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — AI Capabilities and Limitations](https://academy.claude.com/courses/ai-capabilities-and-limitations)

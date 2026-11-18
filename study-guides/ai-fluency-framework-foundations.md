@@ -104,6 +104,29 @@ AI có thể hỗ trợ tạo nội dung; việc đưa nội dung đó vào quy�
 - [ ] Đánh giá đầu ra, quy trình và cách tương tác.
 - [ ] Giải thích các quyết định về quyền riêng tư, minh bạch và triển khai.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **Phân biệt Automation, Augmentation và Agency (ví dụ tình huống mới — tuyển dụng):**
+   - *Automation:* Giao AI tự động phân loại và gắn thẻ 200 CV theo tiêu chí cứng (đúng/sai rõ ràng) rồi xuất bảng tổng hợp.
+   - *Augmentation:* Con người và AI cùng cộng tác soạn bộ câu hỏi phỏng vấn chuyên sâu — AI đề xuất khung câu hỏi theo JD, con người chỉnh sửa sắc thái và chọn câu hỏi phù hợp văn hóa đội ngũ.
+   - *Agency:* Thiết lập tác tử AI tự theo dõi lịch trống của 3 interviewer, gửi email mời phỏng vấn khi ứng viên đạt vòng lọc, và tự dời lịch nếu có xung đột (trong ranh giới quyền được cấp).
+2. **Ba thành phần Delegation & Ba lớp Description:**
+   - *Delegation (3 thành phần):* **Problem Awareness** (hiểu rõ vấn đề & mục tiêu cần giải quyết), **Platform Awareness** (hiểu năng lực/giới hạn của công cụ AI đang dùng), **Task Delegation** (phân rã việc nào giao AI, việc nào người giữ).
+   - *Description (3 lớp):* **Product Description** (mô tả đầu ra mong muốn, định dạng, tiêu chí đạt), **Process Description** (cách làm, các bước, thứ tự ưu tiên, nguồn được phép dùng), **Performance Description** (vai trò, giọng điệu, hành vi tương tác mong muốn của AI).
+3. **Prompt mẫu đủ tiêu chí hoàn thành, nguồn và cách hỏi lại:**
+   - *"Đóng vai chuyên viên phân tích sản phẩm. Dựa **duy nhất** vào 2 file báo cáo phản hồi khách hàng đính kèm, hãy tóm tắt top 5 lỗi nghiêm trọng nhất thành bảng gồm: Tên lỗi | Tần suất | Trích dẫn nguyên văn từ file | Mức độ ảnh hưởng. Tiêu chí hoàn thành: mỗi lỗi phải có ít nhất 1 trích dẫn chính xác, không suy diễn ngoài tài liệu. Nếu thiếu thông tin hoặc yêu cầu có điểm mơ hồ, **hãy hỏi lại tối đa 3 câu** trước khi lập bảng."*
+4. **Đánh giá 3 mặt (Discernment):**
+   - *Product Discernment (Đầu ra):* Kiểm tra tính chính xác, bằng chứng, độ đầy đủ và phù hợp tiêu chí.
+   - *Process Discernment (Quy trình):* Xem AI có đi đúng bước, dùng đúng nguồn, không bỏ qua ràng buộc hay tự ý đoán không.
+   - *Performance Discernment (Tương tác):* Đánh giá cách giao tiếp của AI (có quá chiều lòng/sycophancy, quá dài dòng, hay cần điều chỉnh lại cách đặt câu hỏi của chính mình).
+5. **Quyết định Diligence (Quyền riêng tư, Minh bạch, Triển khai):**
+   - *Creation Diligence:* Không đưa dữ liệu nhạy cảm/PII/bí mật nội bộ vào công cụ không được cấp phép; kiểm tra bản quyền dữ liệu đầu vào.
+   - *Transparency Diligence:* Công khai rõ khi nào sản phẩm có sự hỗ trợ của AI theo quy định tổ chức/học thuật, không nhận vơ công sức hoặc che giấu nguồn.
+   - *Deployment Diligence:* Con người chịu trách nhiệm cuối cùng trước khi gửi/xuất bản/triển khai kết quả ra thực tế (human-in-the-loop với các quyết định rủi ro cao).
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — AI Fluency: Framework and Foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations)

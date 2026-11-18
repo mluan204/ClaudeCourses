@@ -135,6 +135,26 @@ Nếu reviewer không có bằng chứng, hoặc hai báo cáo mâu thuẫn, k�
 - [ ] Dự đoán rủi ro khi parallelize.
 - [ ] Kiểm tra và tổng hợp findings dựa trên bằng chứng.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **Tách task độc lập khỏi task phụ thuộc:**
+   - *Task độc lập:* Có thể chạy song song vì không cần kết quả của nhau và không ghi đè cùng tài nguyên (vd: rà soát bảo mật module A và rà soát hiệu năng module B, hoặc đọc log ở 3 dịch vụ khác nhau).
+   - *Task phụ thuộc:* Phải chạy tuần tự vì bước sau cần đầu ra của bước trước (vd: phải chốt schema API xong mới viết được integration test và client SDK).
+2. **Viết handoff đủ 4 yếu tố (Bối cảnh, Scope, Giới hạn, Output):**
+   - *Bối cảnh:* Mục tiêu tổng thể và nhánh/thư mục đang làm.
+   - *Scope:* Chỉ rõ những file/module subagent được giao đọc hoặc sửa.
+   - *Giới hạn:* Không tự ý sửa file ngoài scope, không chạy lệnh deploy/push.
+   - *Output:* Định dạng trả về cụ thể (vd: danh sách lỗi kèm đường dẫn file, số dòng, mức độ và đề xuất sửa).
+3. **Thiết kế Subagent với Role, Tools và Prompt tối thiểu (Least Privilege):**
+   - Ví dụ Subagent `code-reviewer`: Role chuyên đánh giá PR/diff; chỉ cấp `tools: Read, Grep, Glob` (bỏ `Write/Edit/Bash` nếu chỉ đọc review); System prompt ngắn gọn nêu tiêu chí review và cấu trúc báo cáo.
+4. **Rủi ro khi Parallelize:**
+   - Hai subagent cùng sửa một file gây xung đột/ghi đè code; tranh chấp port hoặc tài nguyên test DB dùng chung; tổng chi phí token tăng nhanh nếu giao trùng lặp phạm vi; thông tin giữa các subagent bị lệch chuẩn nếu thiếu quy ước chung.
+5. **Kiểm tra và tổng hợp findings dựa trên bằng chứng:**
+   - Yêu cầu mỗi subagent trích dẫn chính xác đường dẫn file, dòng code hoặc output lệnh kiểm thử; agent điều phối (parent) đối chiếu chéo các phát hiện, loại bỏ trùng lặp, tự kiểm chứng lại các điểm mâu thuẫn trước khi kết luận cho người dùng.
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)

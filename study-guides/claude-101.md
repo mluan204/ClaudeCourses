@@ -106,6 +106,30 @@ Ghi nhớ: **Project giữ bối cảnh; Artifact là sản phẩm; Skill là qu
 - [ ] Nhận diện dữ liệu/quyền cần quản lý.
 - [ ] Kiểm tra kết quả trước khi dùng hoặc chia sẻ.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **Prompt mẫu thực tế có đầu ra và tiêu chí rõ:**
+   - *"Hãy soạn email thông báo dời lịch bảo trì hệ thống gửi khách hàng doanh nghiệp. Đầu ra gồm: Tiêu đề (dưới 60 ký tự), Nội dung (tối đa 150 từ, giọng điệu lịch sự, nêu rõ khung giờ cũ/mới và kênh hỗ trợ khẩn cấp). Tiêu chí: không dùng thuật ngữ kỹ thuật nội bộ, có lời xin lỗi rõ ràng."*
+2. **Chọn Chat / Cowork / Code:**
+   - *Chat:* Tác vụ hội thoại nhanh, hỏi đáp, viết nháp, phân tích ngắn không cần thao tác tệp hệ thống phức tạp.
+   - *Cowork:* Tác vụ tri thức lặp lại/đa bước trên máy tính hoặc tài liệu văn phòng cần Claude hỗ trợ phối hợp làm việc trên tệp và quy trình.
+   - *Code (Claude Code):* Tác vụ lập trình trực tiếp trên codebase (đọc/sửa nhiều file, chạy test, git diff, sửa lỗi terminal).
+3. **Phân biệt 6 tính năng:**
+   - *Projects:* Không gian làm việc lưu tài liệu tham chiếu (knowledge base) và Custom Instructions dùng chung cho nhiều cuộc trò chuyện cùng chủ đề.
+   - *Artifacts:* Cửa sổ hiển thị riêng cho sản phẩm độc lập (code, HTML, sơ đồ, tài liệu dài) dễ xem, chỉnh sửa và xuất bản.
+   - *Skills:* Bộ hướng dẫn/quy trình đóng gói sẵn để Claude tự động áp dụng đúng chuẩn cho một loại công việc cụ thể.
+   - *Connectors:* Kết nối Claude với ứng dụng/dữ liệu bên ngoài (Drive, Slack, GitHub, Jira...) để đọc/thao tác theo quyền được cấp.
+   - *Search:* Tìm kiếm nhanh thông tin thời gian thực từ web hoặc nguồn kết nối.
+   - *Research:* Tự động lập kế hoạch tìm kiếm nhiều bước, tổng hợp sâu từ nhiều nguồn và trả về báo cáo có trích dẫn.
+4. **Nhận diện dữ liệu & quyền cần quản lý:**
+   - Phân biệt dữ liệu công khai vs. dữ liệu nhạy cảm/khách hàng (PII, API key, tài liệu mật) trước khi tải vào Chat/Project.
+   - Chỉ cấp quyền Connector theo nguyên tắc tối thiểu (least privilege), kiểm tra chế độ lưu lịch sử/training của gói tài khoản (Team/Enterprise vs. cá nhân).
+5. **Kiểm tra kết quả trước khi dùng/chia sẻ:**
+   - Đối chiếu số liệu, trích dẫn và liên kết với tài liệu gốc; kiểm tra văn phong, đối tượng nhận, và rà soát không để lộ thông tin nội bộ trong Artifact hoặc tài liệu chia sẻ công khai.
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — Claude 101](https://academy.claude.com/courses/claude-101)

@@ -140,6 +140,30 @@ Phân biệt giao thức với ứng dụng: client/host kết nối server; ser
 - [ ] Phân biệt MCP, tools và agent workflow.
 - [ ] Đưa ra guardrails cho quyền, dữ liệu, retries, latency và cost.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **API Request/Response & Tool-use Loop:**
+   - Client gửi `POST /v1/messages` gồm `model`, `max_tokens`, `system`, `messages`, và `tools` (JSON Schema).
+   - Nếu `stop_reason === "tool_use"`, response trả về block `tool_use` (`id`, `name`, `input`). Ứng dụng thực thi hàm tương ứng ở phía client/server, rồi gửi lại một lượt `messages` mới chứa block `tool_result` (khớp `tool_use_id`). Vòng lặp tiếp tục cho đến khi `stop_reason === "end_turn"`.
+2. **Thiết kế Eval (Dataset, Grader, Phân tích lỗi):**
+   - *Dataset:* Tập test case đại diện cả trường hợp chuẩn, edge case và input lỗi.
+   - *Grader:* Kết hợp **Code-based grader** (kiểm tra JSON schema, regex, exact match — nhanh, xác định) với **Model-based grader** (LLM-as-a-judge theo rubric — đánh giá sắc thái) và chấm điểm thủ công trên mẫu.
+   - *Phân tích lỗi:* Phân loại lỗi do prompt, do thiếu context/retrieval hay do tool schema để sửa đúng gốc trước khi lặp lại eval.
+3. **Pipeline RAG & Tradeoff Chunk/Retrieval:**
+   - *Pipeline:* Tài liệu gốc → Chunking → Embedding → Vector/Hybrid Index → Retrieval (lấy top-k, có thể Rerank) → Đưa vào Context prompt → Generate kèm trích dẫn.
+   - *Tradeoff:* Chunk quá nhỏ → mất ngữ cảnh; chunk quá lớn → loãng độ tương đồng vector và tốn token. Retrieval `k` nhỏ → dễ sót thông tin; `k` lớn → nhiễu context và tăng chi phí/latency. Kết hợp hybrid search (BM25 + vector) và reranking giúp cân bằng độ chính xác.
+4. **Phân biệt MCP, Tools và Agent Workflow:**
+   - *Tools:* Định nghĩa hàm/khả năng cụ thể mà model có thể gọi trong một request API.
+   - *MCP (Model Context Protocol):* Giao thức chuẩn mở giúp kết nối ứng dụng AI với nhiều nguồn dữ liệu và tool server bên ngoài theo kiến trúc Client–Server thống nhất.
+   - *Agent Workflow:* Cách điều phối luồng chạy (chuỗi tuần tự, định tuyến, song song, evaluator-optimizer, hoặc agent tự chủ dùng tool lặp nhiều bước).
+5. **Guardrails cho Quyền, Dữ liệu, Retries, Latency và Cost:**
+   - *Quyền & Dữ liệu:* Validate đầu vào/ra bằng schema, tách biệt quyền đọc/ghi ở tool, không truyền secret vào prompt, lọc PII trước khi gửi API.
+   - *Retries:* Exponential backoff + jitter cho lỗi `429` / `5xx`, đặt timeout và giới hạn số vòng lặp tool tối đa (`max_iterations`).
+   - *Latency & Cost:* Dùng **Streaming** để giảm thời gian phản hồi đầu tiên, bật **Prompt Caching** cho system prompt/tài liệu dài lặp lại, và chọn đúng tier model (Haiku cho tác vụ nhẹ/phân loại, Sonnet/Opus cho suy luận sâu).
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)

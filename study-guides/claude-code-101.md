@@ -124,6 +124,32 @@ Nếu yêu cầu không nói rõ trường nào được export, nên hỏi ho�
 - [ ] Phân biệt năm thành phần tùy biến và chọn đúng trường hợp.
 - [ ] Đề xuất review dựa trên diff, test và bằng chứng.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (5 câu)</summary>
+
+1. **Agentic loop & vai trò của Tool / Permission / Context:**
+   - *Agentic loop:* Chu trình lặp **Gather context (thu thập ngữ cảnh) → Take action (gọi tool thực thi) → Verify results (kiểm chứng kết quả)** cho đến khi đạt mục tiêu.
+   - *Tools* giúp Claude đọc/sửa file, tìm kiếm codebase và chạy lệnh shell; *Permission* là lớp kiểm soát an toàn yêu cầu xác nhận trước hành động ghi/chạy nhạy cảm; *Context* là bộ nhớ làm việc chứa hội thoại, file đã đọc và kết quả lệnh quyết định độ chính xác của bước tiếp theo.
+2. **Áp dụng Explore → Plan → Code → Commit:**
+   - *Explore:* Yêu cầu Claude đọc cấu trúc thư mục, tìm file liên quan (không sửa code vội).
+   - *Plan:* Bật Plan Mode để thống nhất thiết kế, các file sẽ chạm tới và phương án kiểm thử.
+   - *Code:* Thực hiện thay đổi từng bước nhỏ và chạy test/linter ngay sau mỗi bước.
+   - *Commit:* Kiểm tra `git diff`, xác nhận test pass 100%, rồi mới tạo commit với thông điệp rõ ràng.
+3. **Quản lý phiên dài & chọn lệnh context:**
+   - Khi chuyển sang task mới không liên quan → dùng `/clear` để làm sạch context, tránh nhiễu.
+   - Khi đang làm dở task dài và sắp đầy context → dùng `/compact` (có thể kèm chỉ dẫn giữ lại thông tin quan trọng) để tóm tắt gọn.
+   - Dùng `/rewind` hoặc `Esc Esc` để quay lại điểm trước đó nếu đi sai hướng; dùng `/context` để kiểm tra dung lượng token đang tiêu tốn.
+4. **Phân biệt 5 thành phần tùy biến:**
+   - `CLAUDE.md`: Quy ước dự án, lệnh build/test, kiến trúc chung luôn nạp vào đầu phiên.
+   - `Skills`: Workflow/hướng dẫn chuyên biệt theo tác vụ, chỉ nạp chi tiết khi được kích hoạt (progressive disclosure).
+   - `Subagents`: Tác tử con chạy trong context riêng để cô lập việc nặng (nghiên cứu, review độc lập).
+   - `Hooks`: Script xác định (deterministic) tự chạy ở các sự kiện lifecycle (vd: tự format sau khi sửa file, chặn lệnh nguy hiểm).
+   - `MCP`: Giao thức kết nối chuẩn tới dịch vụ/dữ liệu bên ngoài (GitHub, DB, Figma, Sentry...).
+5. **Review dựa trên diff, test và bằng chứng:**
+   - Không chỉ tin vào câu "đã xong" của model: kiểm tra trực tiếp `git diff` xem có sửa thừa file không, xem log chạy unit/integration test thực tế sau lần sửa cuối cùng, và đối chiếu hành vi với yêu cầu ban đầu.
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — Claude Code 101](https://academy.claude.com/courses/claude-code-101)

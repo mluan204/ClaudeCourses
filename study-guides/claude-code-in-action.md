@@ -142,6 +142,35 @@ Plugin đóng gói các thành phần Claude Code được hỗ trợ—ví dụ
 - [ ] Mô tả quy trình kiểm chứng unattended run bằng bằng chứng.
 - [ ] Đánh giá an toàn Plugin trước khi phân phối.
 
+<details>
+<summary>💡 Xem gợi ý trả lời chi tiết (6 câu)</summary>
+
+1. **Chọn công cụ steering cho phiên dài & điều kiện dừng:**
+   - Dùng `/compact` (kèm focus prompt) khi context đầy nhưng vẫn tiếp tục task hiện tại; dùng `/clear` khi đổi sang task mới; dùng `/rewind` khi đi sai hướng.
+   - Thiết lập điều kiện dừng rõ ràng: giới hạn số lượt thử sửa lỗi (vd: tối đa 3 lần nếu test vẫn fail), chỉ định tiêu chí nghiệm thu cụ thể (test suite pass, build sạch) để tránh vòng lặp vô tận.
+2. **Phân bổ quy tắc đúng nơi:**
+   - `CLAUDE.md`: Quy ước kiến trúc, cách chạy test, phong cách code của dự án.
+   - `Skill`: Quy trình kiểm chứng hoặc workflow nhiều bước có thể tái sử dụng (vd: Verification Skill).
+   - `Permission`: Quy tắc cho phép/từ chối tool hoặc lệnh cụ thể (`allow`, `ask`, `deny`).
+   - `Hook`: Kiểm tra/tác vụ cưỡng bức 100% ở các điểm lifecycle (vd: `PreToolUse` chặn ghi file `.env`, `SessionStart` nạp lại ngữ cảnh sau compact).
+3. **So sánh 6 Permission Modes theo tác động & rủi ro:**
+   - `default`: Hỏi xác nhận mọi thao tác sửa file/chạy lệnh → an toàn cao, tốn thao tác duyệt.
+   - `acceptEdits`: Tự động duyệt sửa file trong workspace, vẫn hỏi khi chạy lệnh Bash → cân bằng tốt cho code hằng ngày.
+   - `plan`: Chỉ đọc & lập kế hoạch, không sửa đổi → an toàn tuyệt đối để khám phá.
+   - `auto`: Tự động chạy kèm lớp phân loại an toàn theo ngữ cảnh → nhanh nhưng cần tin cậy phạm vi task.
+   - `dontAsk`: Từ chối mọi tool chưa được allow sẵn → an toàn cho môi trường hạn chế.
+   - `bypassPermissions`: Bỏ qua mọi hỏi quyền → rủi ro rất cao, chỉ dùng trong container/sandbox cô lập hoàn toàn.
+4. **Chọn hạ tầng cho Scheduled / Headless / GitHub run:**
+   - Tác vụ định kỳ cá nhân trên máy/desktop → Scheduled tasks.
+   - Script tự động hóa trên máy chủ/CI nội bộ → Headless CLI (`claude -p "..." --output-format json`, có thể dùng `--bare` trong CI để môi trường khởi động sạch, nhất quán).
+   - Review PR hoặc xử lý issue gắn với repo → GitHub Actions (`claude-code-action`) chạy ngay trên runner của PR.
+5. **Quy trình kiểm chứng Unattended Run bằng bằng chứng:**
+   - Không chỉ đọc tóm tắt cuối: lưu log JSON/transcript, kiểm tra `git diff` đầy đủ, xem exit code và log của test/linter/build, đối chiếu với ràng buộc permission và ngân sách token/lượt chạy.
+6. **Đánh giá an toàn Plugin trước khi phân phối:**
+   - Rà soát toàn bộ Hooks, script thực thi, MCP server và `allowed-tools` bên trong plugin; kiểm tra không chứa lệnh ẩn gửi dữ liệu ra ngoài hoặc hardcode secret; test cài đặt trên môi trường sạch trước khi chia sẻ cho team.
+
+</details>
+
 ## Nguồn tham khảo
 
 - [Claude Academy — Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action)
