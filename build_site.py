@@ -1189,6 +1189,136 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-overflow: ellipsis;
     }
 
+    /* === GLOSSARY VIEW (Matches Swift Atlas) === */
+    .glossary-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .glossary-search {
+      height: 38px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 420px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+    }
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background-color 140ms var(--ease-ui), border-color 140ms var(--ease-ui), color 140ms var(--ease-ui);
+    }
+    @media (hover: hover) {
+      .filter-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-color: var(--accent-border);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 18px;
+    }
+    .glossary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .glossary-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .glossary-term {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--accent-ink);
+      letter-spacing: -0.015em;
+    }
+    .glossary-cat {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .glossary-question {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .glossary-body {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .glossary-body code, .glossary-myth code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--accent-ink);
+    }
+    .glossary-myth {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--accent-info-soft);
+      border: 1px solid var(--accent-info-border);
+      color: var(--accent-info-ink);
+      font-size: 0.825rem;
+      line-height: 1.55;
+    }
+    .glossary-code {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-code);
+      color: #E6EDF3;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     /* === MOBILE BACKDROP & BOTTOM BAR === */
     .sidebar-backdrop {
       display: none;
@@ -1254,7 +1384,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .reader-main { padding: 16px 14px 90px; }
       .prose { padding: 20px 18px 28px; border-radius: var(--radius-lg); overflow-wrap: anywhere; }
       .map-view { padding: 20px 14px 90px; }
-      .course-map-grid { grid-template-columns: 1fr; gap: 14px; }
+      .course-map-grid, .glossary-grid { grid-template-columns: 1fr; gap: 14px; }
+      .glossary-search { min-width: 0; max-width: none; width: 100%; }
       .course-node { padding: 16px; }
       .lesson-nav-bar { flex-wrap: wrap; gap: 8px; }
       .nav-jump-btn { max-width: 100%; flex: 1 1 44%; padding: 10px 12px; font-size: 0.82rem; }
@@ -1287,6 +1418,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <button type="button" class="nav-tab" id="tab-guides" onclick="goView('guides')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Study Guides</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-glossary" onclick="goView('glossary')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Từ điển từ khóa</span>
       </button>
     </nav>
 
@@ -1324,7 +1459,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       <span>Tóm tắt</span>
     </button>
-    <button type="button" class="mobile-nav-btn" id="m-btn-toc" onclick="if(state.view==='map'){goView('notes');}else{toggleSidebar();}">
+    <button type="button" class="mobile-nav-btn" id="m-tab-glossary" onclick="goView('glossary')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Từ điển</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="m-btn-toc" onclick="if(state.view==='map'||state.view==='glossary'){goView('notes');}else{toggleSidebar();}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       <span>Mục lục</span>
     </button>
@@ -1346,11 +1485,202 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* === DATA & STATE === */
     const COURSES = JSON.parse(document.getElementById('course-data').textContent);
 
+    const GLOSSARY = [
+      // 1. LLM Core
+      {
+        id: 'kw-next-token', term: 'Next Token Prediction', category: 'LLM Core', courseId: 'ai-capabilities-and-limitations',
+        question: 'Bản chất LLM tạo ra câu trả lời bằng cách nào?',
+        whatIsIt: 'LLM không tra cứu cơ sở dữ liệu sự thật mà dự đoán **token tiếp theo có xác suất hợp lý nhất** dựa trên toàn bộ ngữ cảnh đứng trước nó, lặp lại liên tục cho đến khi kết thúc câu trả lời.',
+        misconception: 'LLM có thể viết cực kỳ trôi chảy và tự tin nhưng vẫn sai sự thật — vì mục tiêu tối ưu lõi là sự hợp lý về ngôn ngữ, không phải kiểm chứng chân lý tuyệt đối.',
+        code: 'Input: "Thủ đô của Việt Nam là"\nModel phân bố xác suất -> chọn token " Hà" -> " Nội"'
+      },
+      {
+        id: 'kw-context-window', term: 'Token & Context Window', category: 'LLM Core', courseId: 'ai-capabilities-and-limitations',
+        question: 'Context Window khác gì bộ nhớ dài hạn (Training Data)?',
+        whatIsIt: '**Token** là đơn vị mảnh từ (~0.75 từ tiếng Anh). **Context Window** là **Working Memory (RAM tạm thời)** chứa toàn bộ system prompt, lịch sử hội thoại, file đính kèm và kết quả tool trong phiên hiện tại.',
+        misconception: 'Context Window lớn (200K–1M tokens) không có nghĩa là cứ nhồi thật nhiều rác vào sẽ tốt hơn — ngữ cảnh quá loãng gây suy giảm độ chính xác ("lost in the middle") và tăng chi phí.',
+        code: 'Context Window = System Prompt + Tools + History + Current Turn'
+      },
+      {
+        id: 'kw-hallucination', term: 'Hallucination (Ảo giác)', category: 'LLM Core', courseId: 'ai-capabilities-and-limitations',
+        question: 'Tại sao Claude đôi khi bịa ra API hoặc trích dẫn không có thật?',
+        whatIsIt: 'Khi thiếu dữ kiện trong ngữ cảnh hoặc vượt quá kiến thức huấn luyện, mô hình vẫn cố hoàn thành mẫu câu hợp lý nhất -> sinh ra thông tin sai lệch nhưng nghe rất thuyết phục.',
+        misconception: 'Giảm ảo giác hiệu quả nhất không phải là "mắng" AI mà là **cung cấp nguồn tài liệu thật (RAG / Tool)**, cho phép mô hình nói *"Tôi không biết"*, và yêu cầu trích dẫn trực tiếp.',
+        code: '<rules>Chỉ trả lời dựa trên <docs>. Nếu không có, hãy nói rõ là không đủ thông tin.</rules>'
+      },
+      {
+        id: 'kw-steerability', term: 'Steerability & System Prompt', category: 'LLM Core', courseId: 'ai-capabilities-and-limitations',
+        question: 'System Prompt khác gì User Prompt?',
+        whatIsIt: '**System Prompt** thiết lập vai trò, quy tắc bất biến, giọng điệu và định dạng đầu ra xuyên suốt phiên. **Steerability** là mức độ mô hình tuân thủ chặt chẽ các chỉ dẫn đó.',
+        misconception: 'Đặt luật cứng trong System Prompt rõ ràng, có cấu trúc (dùng thẻ XML) sẽ ổn định hơn rất nhiều so với nhắc đi nhắc lại trong từng tin nhắn User.',
+        code: 'system: "Bạn là kỹ sư review code. Luôn chỉ rõ file, dòng và mức độ nghiêm trọng."'
+      },
+
+      // 2. Prompting & 4D Fluency
+      {
+        id: 'kw-4d', term: '4D AI Fluency Framework', category: 'Prompting & 4D', courseId: 'ai-fluency-framework-foundations',
+        question: '4 chữ D trong AI Fluency gồm những năng lực nào?',
+        whatIsIt: '1. **Delegation** (chọn đúng việc nên giao AI vs người làm)\n2. **Description** (mô tả mục tiêu, ngữ cảnh, ràng buộc rõ ràng)\n3. **Discernment** (đánh giá phản biện, phát hiện lỗi/thiên kiến)\n4. **Diligence** (chịu trách nhiệm, kiểm chứng, bảo mật dữ liệu).',
+        misconception: 'AI Fluency không chỉ là "viết prompt hay" (Description) — thiếu Discernment và Diligence sẽ dẫn đến ship bug hoặc rò rỉ dữ liệu.',
+        code: 'Delegation -> Description -> Discernment -> Diligence'
+      },
+      {
+        id: 'kw-few-shot', term: 'Few-Shot Prompting', category: 'Prompting & 4D', courseId: 'ai-fluency-framework-foundations',
+        question: 'Khi nào cần dùng Few-Shot thay vì Zero-Shot?',
+        whatIsIt: 'Thay vì chỉ giải thích bằng lời (Zero-Shot), bạn đưa **2–5 cặp ví dụ Input → Output chuẩn** để mô hình bắt chước chính xác cấu trúc, phong cách và xử lý edge-case.',
+        misconception: 'Ví dụ phải đa dạng và đúng định dạng thật; đưa ví dụ cẩu thả sẽ làm mô hình học theo chính lỗi sai đó.',
+        code: '<examples>\n  <ex><in>Lỗi 401</in><out>{"severity":"high","action":"reauth"}</out></ex>\n</examples>'
+      },
+      {
+        id: 'kw-cot-thinking', term: 'Chain of Thought & Extended Thinking', category: 'Prompting & 4D', courseId: 'building-with-the-claude-api',
+        question: 'Cho Claude "suy nghĩ trước khi trả lời" giúp ích gì?',
+        whatIsIt: 'Yêu cầu phân tích từng bước (Chain of Thought) hoặc bật **Extended Thinking** cho phép mô hình phân bổ thêm token suy luận cho bài toán khó (debug, kiến trúc, toán học) trước khi chốt kết quả cuối.',
+        misconception: 'Không cần bật Thinking budget lớn cho tác vụ phân loại đơn giản — hãy cân bằng độ trễ và chi phí theo độ khó bài toán.',
+        code: 'thinking: { type: "enabled", budget_tokens: 4000 }'
+      },
+      {
+        id: 'kw-xml-tags', term: 'XML Tags & Structured Output', category: 'Prompting & 4D', courseId: 'building-with-the-claude-api',
+        question: 'Tại sao Anthropic đặc biệt khuyên dùng thẻ XML trong prompt?',
+        whatIsIt: 'Các thẻ như `<context>`, `<instructions>`, `<document>`, `<output_format>` tách bạch rạch ròi giữa **chỉ dẫn** và **dữ liệu đầu vào**, giúp Claude phân tích chính xác và chống nhầm lẫn/prompt injection.',
+        misconception: 'Không cần tuân theo tên thẻ cố định — chỉ cần đặt tên rõ nghĩa và đóng mở nhất quán.',
+        code: '<document>{{raw_text}}</document>\n<instructions>Tóm tắt thành 3 ý chính.</instructions>'
+      },
+
+      // 3. Claude Workspace
+      {
+        id: 'kw-projects', term: 'Projects & Project Knowledge', category: 'Claude Workspace', courseId: 'claude-101',
+        question: 'Claude Projects khác gì đoạn chat thường?',
+        whatIsIt: '**Project** gom chung tài liệu nền (Project Knowledge) và Custom Instructions cố định để mọi đoạn chat mới bên trong đều tự động thừa hưởng đúng ngữ cảnh dự án đó.',
+        misconception: 'Đừng đẩy toàn bộ kho tài liệu không liên quan vào 1 Project — hãy tách Project theo từng sản phẩm hoặc vai trò công việc.',
+        code: 'Project: "SwiftCourse" -> Knowledge: cheat_sheet.md + Design Rules'
+      },
+      {
+        id: 'kw-artifacts', term: 'Artifacts', category: 'Claude Workspace', courseId: 'claude-101',
+        question: 'Artifacts trong Claude dùng để làm gì?',
+        whatIsIt: 'Cửa sổ hiển thị và tương tác độc lập bên cạnh khung chat dành cho nội dung hoàn chỉnh: web HTML/React chạy trực tiếp, sơ đồ Mermaid, SVG, hoặc tài liệu dài có thể chỉnh sửa theo phiên bản.',
+        misconception: 'Artifacts không chỉ để xem code tĩnh — bạn có thể xem preview trực tiếp, tải xuống và lặp lại chỉnh sửa từng phần.',
+        code: 'Chat: "Tạo dashboard tương tác" -> Claude xuất Artifact render live'
+      },
+      {
+        id: 'kw-connectors', term: 'Connectors (Integrations)', category: 'Claude Workspace', courseId: 'claude-101',
+        question: 'Connectors giúp Claude làm được gì vượt khỏi khung chat?',
+        whatIsIt: 'Kết nối trực tiếp Claude với công cụ làm việc thật (Google Drive, GitHub, Slack, Calendar, MCP servers) để đọc dữ liệu cập nhật và thực hiện thao tác thay vì copy-paste thủ công.',
+        misconception: 'Luôn kiểm tra quyền đọc/ghi và xác nhận trước khi cho phép gửi tin nhắn hoặc sửa dữ liệu bên ngoài.',
+        code: 'Claude <-> Connector (GitHub / Drive / Slack / Custom MCP)'
+      },
+
+      // 4. Claude Code & Automation
+      {
+        id: 'kw-agentic-loop', term: 'Agentic Loop', category: 'Claude Code', courseId: 'claude-code-101',
+        question: 'Agentic Loop trong Claude Code hoạt động như thế nào?',
+        whatIsIt: 'Chu trình tự chủ lặp đi lặp lại: **Đọc ngữ cảnh → Lập kế hoạch → Gọi Tool (đọc file, sửa code, chạy test) → Quan sát kết quả → Tự sửa nếu lỗi** cho đến khi đạt tiêu chí hoàn thành.',
+        misconception: 'Agent mạnh nhất khi có **vòng phản hồi tự kiểm chứng** (unit test, typecheck, linter) — nếu không có kiểm chứng, agent dễ dừng sớm với giả định sai.',
+        code: 'Gather Context -> Take Action (Tool) -> Verify Result -> Repeat'
+      },
+      {
+        id: 'kw-claudemd', term: 'CLAUDE.md', category: 'Claude Code', courseId: 'claude-code-101',
+        question: 'File CLAUDE.md là gì và nên viết những gì vào đó?',
+        whatIsIt: 'File cấu hình hướng dẫn dự án được Claude Code **tự động nạp vào đầu mỗi phiên**: lệnh build/test, cấu trúc thư mục, quy ước code và các lỗi cấm kỵ của repo.',
+        misconception: 'Đừng biến `CLAUDE.md` thành tài liệu dài hàng nghìn dòng! Giữ ngắn gọn, cụ thể, có thể thực thi được; kiến thức chuyên sâu theo tác vụ nên tách sang `Skills`.',
+        code: '# CLAUDE.md\n- Build: npm run build\n- Test: npm test\n- Style: TypeScript strict, no any'
+      },
+      {
+        id: 'kw-explore-plan', term: 'Explore → Plan → Code → Commit', category: 'Claude Code', courseId: 'claude-code-101',
+        question: 'Tại sao không nên bảo agent sửa code ngay lập tức?',
+        whatIsIt: 'Quy trình 4 bước chuẩn: (1) **Explore** đọc file liên quan trước; (2) **Plan** thống nhất thiết kế ở Plan Mode; (3) **Code** triển khai + chạy test; (4) **Commit** rà diff và tạo commit sạch.',
+        misconception: 'Bỏ qua bước Explore/Plan trên bài toán phức tạp thường làm agent sửa sai kiến trúc và tốn gấp 3 lần token để quay lại sửa.',
+        code: '1. Read files -> 2. Plan Mode -> 3. Implement + Test -> 4. Review diff & Commit'
+      },
+      {
+        id: 'kw-hooks', term: 'Hooks (PreToolUse / PostToolUse / Stop)', category: 'Claude Code', courseId: 'claude-code-in-action',
+        question: 'Hooks khác gì lời nhắc trong CLAUDE.md?',
+        whatIsIt: '**Hooks** là các lệnh shell chạy **bắt buộc theo cơ chế cứng (deterministic)** tại các sự kiện vòng đời: trước khi chạy tool (`PreToolUse`), sau khi sửa file (`PostToolUse` để auto-format/lint), hoặc trước khi kết thúc (`Stop`).',
+        misconception: 'Lời nhắc trong `CLAUDE.md` chỉ mang tính gợi ý xác suất; còn **Hook đảm bảo 100% luôn thực thi** (ví dụ chặn `git push --force` hoặc cấm sửa `.env`).',
+        code: 'PostToolUse (Edit) -> prettier --write $FILE\nPreToolUse (Bash)  -> block "rm -rf" / ".env"'
+      },
+      {
+        id: 'kw-compact', term: 'Context Compaction (/compact)', category: 'Claude Code', courseId: 'claude-code-in-action',
+        question: 'Khi nào cần dùng /compact hoặc /clear trong phiên dài?',
+        whatIsIt: '`/compact` tóm tắt lại lịch sử hội thoại cũ để giải phóng dung lượng Context Window mà vẫn giữ các quyết định quan trọng; `/clear` xóa sạch để bắt đầu tác vụ hoàn toàn mới.',
+        misconception: 'Đừng đợi tới khi context đầy 95% mới nén — nên `/compact` ngay tại điểm chuyển pha tự nhiên (ví dụ sau khi chốt Plan, trước khi viết code).',
+        code: '/compact Giữ lại quyết định kiến trúc API và danh sách file cần sửa'
+      },
+
+      // 5. Skills & Subagents
+      {
+        id: 'kw-agent-skills', term: 'Agent Skills (SKILL.md)', category: 'Skills & Subagents', courseId: 'introduction-to-agent-skills',
+        question: 'Agent Skill (SKILL.md) khác gì CLAUDE.md?',
+        whatIsIt: '`CLAUDE.md` nạp cho **mọi phiên** của repo; còn **Agent Skill** là gói quy trình chuyên biệt (`SKILL.md` + scripts/references) chỉ kích hoạt khi gặp đúng loại công việc (vd: review PR, tạo PDF, deploy).',
+        misconception: 'Một Skill tốt không chỉ mô tả khái niệm chung chung mà phải có `description` kích hoạt rõ ràng, các bước cụ thể và ranh giới không nên dùng.',
+        code: '---\nname: pr-review\ndescription: Review pull requests for security and tests\n---'
+      },
+      {
+        id: 'kw-progressive-disclosure', term: 'Progressive Disclosure', category: 'Skills & Subagents', courseId: 'introduction-to-agent-skills',
+        question: 'Progressive Disclosure trong thiết kế Skills là gì?',
+        whatIsIt: 'Kỹ thuật **nạp thông tin theo tầng**: ban đầu agent chỉ thấy tên + `description` cực ngắn (~vài chục token); chỉ khi cần dùng mới đọc `SKILL.md`, và chỉ đọc file tham chiếu chi tiết khi thực sự chạm tới nhánh đó.',
+        misconception: 'Nhờ Progressive Disclosure, bạn có thể cài 50+ Skills mà không làm phình Context Window từ đầu phiên.',
+        code: 'Level 1: YAML frontmatter -> Level 2: SKILL.md -> Level 3: references/*.md'
+      },
+      {
+        id: 'kw-subagents', term: 'Subagents & Context Isolation', category: 'Skills & Subagents', courseId: 'introduction-to-subagents',
+        question: 'Tại sao nên giao việc tìm kiếm/review nặng cho Subagent?',
+        whatIsIt: '**Subagent** chạy trong một **Context Window hoàn toàn tách biệt (Context Isolation)**. Nó có thể đọc hàng chục file, chạy nhiều lệnh rồi chỉ trả về bản tóm tắt gọn sạch cho agent chính.',
+        misconception: 'Subagent không chia sẻ toàn bộ lịch sử trò chuyện của agent cha trừ khi bạn truyền ngữ cảnh cần thiết trong prompt giao việc — nên prompt ủy quyền phải ghi rõ mục tiêu và định dạng kết quả cần trả về.',
+        code: 'Parent Agent -> invoke_subagent("Code Reviewer") -> Summary report'
+      },
+      {
+        id: 'kw-least-privilege', term: 'Least Privilege (allowed-tools)', category: 'Skills & Subagents', courseId: 'introduction-to-subagents',
+        question: 'Nguyên tắc Least Privilege áp dụng cho Agent thế nào?',
+        whatIsIt: 'Chỉ cấp cho Skill hoặc Subagent **đúng bộ công cụ tối thiểu** cần để hoàn thành nhiệm vụ (ví dụ subagent nghiên cứu/review chỉ được cấp tool Read/Grep, KHÔNG cấp quyền Write/Bash).',
+        misconception: 'Cấp toàn quyền cho mọi subagent làm tăng rủi ro sửa nhầm file hoặc chạy lệnh phá hủy ngoài phạm vi giao việc.',
+        code: 'allowed-tools: Read, Grep, Glob  # Read-only reviewer subagent'
+      },
+
+      // 6. Claude API, RAG & MCP
+      {
+        id: 'kw-tool-use', term: 'Tool Use (Function Calling)', category: 'Claude API & RAG', courseId: 'building-with-the-claude-api',
+        question: 'Tool Use trong Claude API hoạt động theo luồng mấy bước?',
+        whatIsIt: '(1) App gửi prompt + danh sách JSON Schema các tool; (2) Claude trả về `stop_reason: "tool_use"` kèm tên hàm & tham số JSON; (3) **Code của bạn** thực thi hàm thật và gửi lại `tool_result`; (4) Claude tổng hợp câu trả lời cuối.',
+        misconception: '**Claude KHÔNG trực tiếp chạy code của bạn** — Claude chỉ sinh ra yêu cầu gọi hàm có cấu trúc, còn quyền thực thi luôn nằm trong tay ứng dụng của bạn.',
+        code: 'App(tools) -> Claude(tool_use) -> App(execute) -> Claude(final answer)'
+      },
+      {
+        id: 'kw-rag', term: 'RAG (Retrieval-Augmented Generation)', category: 'Claude API & RAG', courseId: 'building-with-the-claude-api',
+        question: 'RAG khác gì Fine-tuning và khi nào chọn RAG?',
+        whatIsIt: '**RAG** chia nhỏ tài liệu (chunking), lập chỉ mục (Vector + BM25), truy xuất các đoạn liên quan nhất lúc người dùng hỏi rồi đưa vào prompt cho Claude tổng hợp câu trả lời có căn cứ.',
+        misconception: 'Đừng Fine-tune chỉ để "dạy kiến thức mới" — dữ liệu thay đổi thường xuyên (tài liệu công ty, sản phẩm, quy định) gần như luôn dùng **RAG** vì cập nhật tức thì và kiểm chứng được nguồn.',
+        code: 'Query -> Hybrid Search (BM25 + Vector) -> Rerank Top-K -> Claude Prompt'
+      },
+      {
+        id: 'kw-mcp', term: 'MCP (Model Context Protocol)', category: 'MCP & Agents', courseId: 'building-with-the-claude-api',
+        question: 'MCP là gì và giải quyết vấn đề gì của hệ sinh thái AI?',
+        whatIsIt: '**MCP** là giao thức mở chuẩn hóa cách AI Host (Claude, IDE, CLI) kết nối tới nguồn dữ liệu và công cụ (MCP Server) — giống như **"cổng USB-C cho AI"**: viết 1 MCP Server dùng được cho mọi AI client.',
+        misconception: 'MCP không thay thế Tool Use mà **chuẩn hóa cách đóng gói, khám phá và phục vụ** Tools, Resources và Prompts qua biên giới client-server.',
+        code: 'MCP Host (Claude / IDE) <-- JSON-RPC --> MCP Server (GitHub, DB, Lark...)'
+      },
+      {
+        id: 'kw-prompt-caching', term: 'Prompt Caching', category: 'Claude API & RAG', courseId: 'building-with-the-claude-api',
+        question: 'Prompt Caching tiết kiệm chi phí và độ trễ như thế nào?',
+        whatIsIt: 'Đánh dấu `cache_control: { type: "ephemeral" }` ở cuối phần tiền tố tĩnh dài (system prompt, danh sách tools, tài liệu lớn). Các request tiếp theo dùng chung prefix sẽ đọc lại từ cache với **chi phí giảm tới ~90%** và tốc độ phản hồi nhanh hơn hẳn.',
+        misconception: 'Thứ tự rất quan trọng: luôn đặt phần **tĩnh (ít đổi)** ở đầu prompt và phần **động (câu hỏi người dùng)** ở cuối để không làm vỡ cache prefix.',
+        code: '{ type: "text", text: largeDocs, cache_control: { type: "ephemeral" } }'
+      },
+      {
+        id: 'kw-evals', term: 'Prompt Evaluation (Evals)', category: 'Claude API & RAG', courseId: 'building-with-the-claude-api',
+        question: 'Tại sao xây ứng dụng Claude production bắt buộc phải có Evals?',
+        whatIsIt: 'Thay vì thử tay 2–3 câu rồi đoán prompt đã tốt, **Evals** chạy tự động trên tập test cases (golden dataset) và chấm điểm bằng **Code Grader** (JSON hợp lệ, regex, unit test) hoặc **Model Grader** (rubric) mỗi khi đổi prompt/model.',
+        misconception: 'Không có Evals thì mỗi lần sửa prompt để vá 1 lỗi rất dễ âm thầm làm hỏng 5 trường hợp cũ (regression).',
+        code: 'Dataset (50 cases) -> Run Prompt -> Code/Model Grader -> Pass Rate %'
+      }
+    ];
+
     const state = {
-      view: 'map',           // 'map' | 'notes' | 'guides'
+      view: 'map',           // 'map' | 'notes' | 'guides' | 'glossary'
       courseId: COURSES[0].id,
       readMode: 'full',      // 'full' | 'lesson' | 'raw'
       lessonIndex: 0,        // used in 'lesson' mode
+      glossaryCat: 'all',
+      glossaryQuery: '',
       sidebarOpen: window.innerWidth > 900,
       theme: localStorage.getItem('ca_theme') || 'light',
       fontSize: Number(localStorage.getItem('ca_font_size')) || 16,
@@ -1733,10 +2063,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById('tab-map').classList.toggle('active', view === 'map');
       document.getElementById('tab-notes').classList.toggle('active', view === 'notes');
       document.getElementById('tab-guides').classList.toggle('active', view === 'guides');
+      document.getElementById('tab-glossary').classList.toggle('active', view === 'glossary');
       document.getElementById('m-tab-map').classList.toggle('active', view === 'map');
       document.getElementById('m-tab-notes').classList.toggle('active', view === 'notes');
       document.getElementById('m-tab-guides').classList.toggle('active', view === 'guides');
-      document.getElementById('btn-sidebar').style.display = view === 'map' ? 'none' : 'inline-flex';
+      document.getElementById('m-tab-glossary').classList.toggle('active', view === 'glossary');
+      document.getElementById('btn-sidebar').style.display = (view === 'map' || view === 'glossary') ? 'none' : 'inline-flex';
       if (window.innerWidth <= 900) state.sidebarOpen = false;
       const bd = document.getElementById('sidebar-backdrop');
       if (bd) bd.classList.remove('open');
@@ -1889,10 +2221,98 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const app = document.getElementById('app');
       if (state.view === 'map') {
         app.innerHTML = renderMapView();
+      } else if (state.view === 'glossary') {
+        app.innerHTML = renderGlossaryView();
       } else {
         app.innerHTML = renderReaderView();
         pairQASections(app.querySelector('.prose'));
       }
+    }
+
+    function setGlossaryCat(cat) {
+      state.glossaryCat = cat;
+      renderGlossaryCardsOnly();
+    }
+
+    function setGlossaryQuery(q) {
+      state.glossaryQuery = q;
+      renderGlossaryCardsOnly();
+    }
+
+    function renderGlossaryCardsOnly() {
+      const pillsEl = document.getElementById('glossary-cat-pills');
+      const gridEl = document.getElementById('glossary-grid');
+      if (!pillsEl || !gridEl) return;
+
+      const cats = ['all', ...Array.from(new Set(GLOSSARY.map(g => g.category)))];
+      pillsEl.innerHTML = cats.map(cat => {
+        const label = cat === 'all' ? `Tất cả (${GLOSSARY.length})` : cat;
+        return `<button type="button" class="filter-pill" aria-pressed="${state.glossaryCat === cat}" onclick="setGlossaryCat('${cat.replace(/'/g, "\\'")}')">${escapeHtml(label)}</button>`;
+      }).join('');
+
+      const q = state.glossaryQuery.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(g => {
+        if (state.glossaryCat !== 'all' && g.category !== state.glossaryCat) return false;
+        if (!q) return true;
+        return g.term.toLowerCase().includes(q)
+          || g.question.toLowerCase().includes(q)
+          || g.whatIsIt.toLowerCase().includes(q)
+          || g.misconception.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--text-muted);">Không tìm thấy từ khóa khớp với "<strong>${escapeHtml(state.glossaryQuery)}</strong>".</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(g => `
+        <article class="glossary-card" id="${g.id}">
+          <div class="glossary-card-head">
+            <h2 class="glossary-term">${escapeHtml(g.term)}</h2>
+            <span class="glossary-cat">${escapeHtml(g.category)}</span>
+          </div>
+          <p class="glossary-question">${renderInline(g.question)}</p>
+          <p class="glossary-body">${renderInline(g.whatIsIt).replace(/\n/g, '<br>')}</p>
+          <div class="glossary-myth">
+            <strong>Hiểu lầm phổ biến / Bản chất:</strong> ${renderInline(g.misconception)}
+          </div>
+          <pre class="glossary-code"><code>${escapeHtml(g.code)}</code></pre>
+          <div style="margin-top:auto;padding-top:6px;display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn-secondary" style="height:32px;font-size:0.8rem;padding:0 12px;" onclick="goView('guides', '${g.courseId}')">Study Guide</button>
+            <button type="button" class="btn-secondary" style="height:32px;font-size:0.8rem;padding:0 12px;" onclick="goView('notes', '${g.courseId}')">Xem khóa học</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGlossaryView() {
+      setTimeout(renderGlossaryCardsOnly, 0);
+      return `
+        <section class="map-view">
+          <div class="map-hero" style="margin-bottom:20px;padding-bottom:18px;">
+            <div>
+              <h1>Từ điển Khái niệm &amp; Từ khóa Claude / AI</h1>
+              <p>Giải thích rõ bản chất của ${GLOSSARY.length} khái niệm cốt lõi xuyên suốt 8 khóa học Claude Academy (Context Window, 4D, CLAUDE.md, Hooks, Agent Skills, Subagents, RAG, MCP, Prompt Caching, Evals...) kèm đính chính các hiểu lầm phổ biến.</p>
+            </div>
+          </div>
+          <div class="glossary-toolbar">
+            <input type="search" class="glossary-search" value="${escapeHtml(state.glossaryQuery)}" placeholder="Lọc từ khóa (vd: MCP, RAG, Hooks, CLAUDE.md, Subagent, Caching)..." oninput="setGlossaryQuery(this.value)" aria-label="Lọc từ khóa trong từ điển" />
+            <div class="pill-group" id="glossary-cat-pills" role="group" aria-label="Lọc theo nhóm từ khóa"></div>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </section>
+      `;
+    }
+
+    function openGlossaryFromSearch(gid) {
+      closeSearch();
+      state.glossaryCat = 'all';
+      state.glossaryQuery = '';
+      goView('glossary');
+      setTimeout(() => {
+        const el = document.getElementById(gid);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
     }
 
     function renderMapView() {
@@ -2112,6 +2532,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return;
       }
       const hits = [];
+      for (const g of GLOSSARY) {
+        if (g.term.toLowerCase().includes(q) || g.question.toLowerCase().includes(q) || g.whatIsIt.toLowerCase().includes(q)) {
+          hits.push({
+            kind: 'glossary', glossaryId: g.id, courseTitle: g.category,
+            title: g.term, slug: null, snippet: g.question
+          });
+        }
+      }
       for (const c of COURSES) {
         for (const [kind, headings, md] of [
           ['notes', c.notes_headings, c.notes_md],
@@ -2146,13 +2574,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         box.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted)">Không tìm thấy kết quả cho "${escapeHtml(query)}"</div>`;
         return;
       }
-      box.innerHTML = top.map(h => `
-        <button class="search-hit" onclick="closeSearch(); goView('${h.kind}', '${h.courseId}', ${h.slug ? `'${h.slug}'` : 'null'})">
-          <div class="search-hit-meta">${h.kind === 'guides' ? '📝 STUDY GUIDE' : '📚 CHI TIẾT'} · ${escapeHtml(h.courseTitle)}</div>
-          <div class="search-hit-title">${escapeHtml(h.title)}</div>
-          <div class="search-hit-snippet">${escapeHtml(h.snippet)}</div>
-        </button>
-      `).join('');
+      box.innerHTML = top.map(h => h.kind === 'glossary'
+        ? `
+          <button class="search-hit" onclick="openGlossaryFromSearch('${h.glossaryId}')">
+            <div class="search-hit-meta">TỪ ĐIỂN · ${escapeHtml(h.courseTitle)}</div>
+            <div class="search-hit-title">${escapeHtml(h.title)}</div>
+            <div class="search-hit-snippet">${escapeHtml(h.snippet)}</div>
+          </button>
+        `
+        : `
+          <button class="search-hit" onclick="closeSearch(); goView('${h.kind}', '${h.courseId}', ${h.slug ? `'${h.slug}'` : 'null'})">
+            <div class="search-hit-meta">${h.kind === 'guides' ? 'STUDY GUIDE' : 'CHI TIẾT'} · ${escapeHtml(h.courseTitle)}</div>
+            <div class="search-hit-title">${escapeHtml(h.title)}</div>
+            <div class="search-hit-snippet">${escapeHtml(h.snippet)}</div>
+          </button>
+        `
+      ).join('');
     }
 
     /* === KEYBOARD SHORTCUTS === */
