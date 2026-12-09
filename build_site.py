@@ -1237,7 +1237,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .glossary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
       gap: 18px;
     }
     .glossary-card {
@@ -1248,12 +1248,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .glossary-card-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
     }
     .glossary-term {
       margin: 0;
@@ -1262,6 +1266,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-family: var(--font-mono);
       color: var(--accent-ink);
       letter-spacing: -0.015em;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .glossary-cat {
       display: inline-flex;
@@ -1317,6 +1323,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.55;
       overflow-x: auto;
       white-space: pre;
+      max-width: 100%;
+      min-width: 0;
     }
 
     /* === MOBILE BACKDROP & BOTTOM BAR === */
